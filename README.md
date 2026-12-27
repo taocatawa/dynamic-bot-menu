@@ -1,30 +1,31 @@
 # 动态 Bot 菜单
 
-一个基于 React 的 Bot 扇形快捷菜单：长按头像展开、拖动选择、松开执行。菜单组件与桃绿个人主页的菜单组件共用同一份源码，站点可自行配置动作，不需要把项目卡片塞进菜单。
+液态玻璃风格的 Bot 扇形快捷菜单：长按展开、拖动选择、松开执行。标签会避开按钮、屏幕边缘和彼此，空间不够时改成列表。
 
 ## 本地运行
 
-需要 Node.js 20.19+ 或 22.12+。在项目目录运行：
+需要 Node.js 20.19+ 或 22.12+。
 
 ```sh
 npm install
 npm run dev
 ```
 
-打开终端显示的本地地址；生产构建使用 `npm run build`。
+打开终端显示的本地地址。生产构建使用 `npm run build`。
 
 ## 使用
 
-- 手机：长按 Bot 约 480 毫秒，拖到菜单项后松开。
-- 鼠标：按住或右键 Bot 展开菜单；选择菜单项执行。
+- 手机：长按右下角 Bot 约 480 毫秒，拖到菜单项后松开。
+- 鼠标：按住或右键 Bot 展开；点按只会提示长按，不会直接打开。
 - 键盘：聚焦 Bot 后按 Enter 或空格展开，方向键选择，Enter 执行，Esc 关闭。
-- 示例中的「搜索项目」可搜索示例文字；「AI 搜索本页」展示接入提示。AI 功能需要网站自行实现服务端接口并在自己的回调中调用，不要把 API 密钥放进前端。
+- 「搜索项目」可搜索本页示例句子。「AI 搜索本页」只演示入口，真正的搜索要放在网站自己的服务端，不要把密钥写进前端。
+- 「复制链接」写入剪贴板，「回到顶部」只滚动页面。
+- 面板可以切换标签显示、展开半径和夜景。
 
-菜单表面为 `src/CanonicalRadialMenu.tsx`，长按和键盘交互为 `src/useCanonicalRadialMenu.ts`，样式为 `src/canonical-radial-menu.css`。`src/main.tsx` 展示如何传入动作和管理开关；示例动作可替换，菜单项图标也可通过 `icon` 属性提供。
+菜单表面是 `src/RadialMenu.tsx`，手势和键盘是 `src/useRadialMenu.ts`，位置和避让是 `src/geometry.ts`，样式是 `src/styles.css`。`src/main.tsx` 是示例页面，动作和图标都可以换成自己的。
 
-## 致谢
+## 旧素材
 
-- 动态头像使用 [Jaciezyt/bot-avatar](https://github.com/Jaciezyt/bot-avatar)，许可证见 `third-party/bot-avatar-LICENSE.txt`。
-- 扇形手势设计参考 [MaterialGlass 的 GlassRadialMenu](https://github.com/Rahkeen/MaterialGlass)，相关许可见 `third-party/materialglass-LICENSE.txt`；本项目未打包其 Android Compose 源码。
+`public/avatar` 里仍保留早期演示用的动态头像，许可见 `third-party/`。当前页面用的是绘制的 Bot 脸，不依赖这些文件。
 
-本仓库公开供查看；第三方素材和依赖按各自许可使用。项目自身的再分发许可尚未单独声明。
+本仓库公开供查看。项目自身的再分发许可尚未单独声明。

@@ -1,6 +1,8 @@
 # 动态 Bot 菜单
 
-液态玻璃风格的 Bot 扇形快捷菜单：长按展开、拖动选择、松开执行。标签会避开按钮、屏幕边缘和彼此，空间不够时改成列表。
+在原有动态 Bot 上改进的液态玻璃扇形快捷菜单：长按头像展开、拖动选择、松开执行。标签会避开头像、按钮、屏幕边缘和彼此，空间不够时改成列表。
+
+头像仍然使用 [@bot-avatar/core](https://www.npmjs.com/package/@bot-avatar/core) 和 `public/avatar` 里的素材，不是另画的脸。
 
 ## 本地运行
 
@@ -24,8 +26,9 @@ npm run dev
 
 菜单表面是 `src/RadialMenu.tsx`，手势和键盘是 `src/useRadialMenu.ts`，位置和避让是 `src/geometry.ts`，样式是 `src/styles.css`。`src/main.tsx` 是示例页面，动作和图标都可以换成自己的。
 
-## 旧素材
+## 致谢
 
-`public/avatar` 里仍保留早期演示用的动态头像，许可见 `third-party/`。当前页面用的是绘制的 Bot 脸，不依赖这些文件。
+- 动态头像使用 [Jaciezyt/bot-avatar](https://github.com/Jaciezyt/bot-avatar)，许可证见 `third-party/bot-avatar-LICENSE.txt`。
+- 扇形手势设计参考 [MaterialGlass 的 GlassRadialMenu](https://github.com/Rahkeen/MaterialGlass)，相关许可见 `third-party/materialglass-LICENSE.txt`；本项目未打包其 Android Compose 源码。
 
-本仓库公开供查看。项目自身的再分发许可尚未单独声明。
+本仓库公开供查看。第三方素材和依赖按各自许可使用。项目自身的再分发许可尚未单独声明。

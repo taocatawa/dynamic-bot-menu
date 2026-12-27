@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import "@bot-avatar/core";
 import { Segmented, SliderField, SwitchField } from "./LiquidControls";
 import { RadialMenu, type RadialAction } from "./RadialMenu";
 import { auditLayout, layoutRadial, pickItem, type Box } from "./geometry";
@@ -278,25 +279,29 @@ function App() {
         </section>
       )}
 
-      <button
-        ref={botRef}
-        type="button"
-        className={`bot glass glass-sheen${arming ? " is-arming" : ""}${center ? " is-open" : ""}`}
-        aria-label="Bot，长按并拖动选择快捷操作"
-        aria-haspopup="menu"
-        aria-expanded={Boolean(center)}
-        {...handlers}
-      >
+      <div className={`bot-host${arming ? " is-arming" : ""}${center ? " is-open" : ""}`}>
         <svg className="arm" viewBox="0 0 100 100" aria-hidden="true">
           <circle className="arm-track" cx="50" cy="50" r="42" />
           <circle className="arm-ring" cx="50" cy="50" r="42" />
         </svg>
-        <svg className="face" viewBox="0 0 64 64" aria-hidden="true">
-          <rect x="16" y="18" width="7" height="16" rx="3.5" fill="currentColor" />
-          <rect x="41" y="18" width="7" height="16" rx="3.5" fill="currentColor" />
-          <path d="M22 44c5 6 15 6 20 0" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-        </svg>
-      </button>
+        <button
+          ref={botRef}
+          type="button"
+          className="bot-trigger"
+          aria-label="Bot，长按并拖动选择快捷操作"
+          aria-haspopup="menu"
+          aria-expanded={Boolean(center)}
+          {...handlers}
+        >
+          <img src="/avatar/nadeshiko-flat.webp" alt="" draggable={false} />
+          {React.createElement("bot-avatar", {
+            rig: "/avatar/nadeshiko.json",
+            track: "page",
+            idle: "0 -8",
+            fallback: "/avatar/nadeshiko-flat.webp",
+          })}
+        </button>
+      </div>
 
       <p className="sr-only" aria-live="polite">{center ? `当前${actions[active]?.label ?? ""}` : ""}</p>
       {toast ? <div ref={toastRef} className="toast glass">{toast}</div> : null}
